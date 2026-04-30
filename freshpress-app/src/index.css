@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+@theme {
+  --color-primary-50: #f0fff4;
+  --color-primary-100: #dcffe5;
+  --color-primary-500: #00ff41;
+  --color-primary-600: #00d632;
+  --color-primary-700: #00a826;
+
+  --color-dark-bg: #000800;
+  --color-dark-surface: #010a01;
+  --color-dark-card: #031203;
+  --color-dark-border: #0a3a0a;
+}
+
+body {
+  background-color: #000800;
+  color: #b8ffca;
+  font-family: 'Outfit', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.08);
+  border-radius: 20px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.25);
+}
+
+/* No Scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(0, 255, 65, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 65, 0.08);
+}
+
+/* Animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+
+/* Neon text glow */
+@keyframes neon-flicker {
+  0%, 95%, 100% { text-shadow: 0 0 8px #00ff41, 0 0 20px #00ff41, 0 0 40px #00ff41; }
+  96% { text-shadow: none; }
+  98% { text-shadow: 0 0 8px #00ff41; }
+}
+.neon-text {
+  color: #00ff41;
+  text-shadow: 0 0 8px #00ff41, 0 0 20px #00ff41, 0 0 40px rgba(0,255,65,0.5);
+}
+
+/* Box neon glow */
+.neon-border {
+  border-color: rgba(0, 255, 65, 0.35);
+  box-shadow: 0 0 12px rgba(0,255,65,0.15), inset 0 0 12px rgba(0,255,65,0.03);
+}
+
+/* Scanline overlay */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,65,0.015) 2px,
+    rgba(0,255,65,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Tabular figures */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Matrix rain glow keyframe */
+@keyframes matrix-pulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(0,255,65,0.2); }
+  50% { box-shadow: 0 0 20px rgba(0,255,65,0.5), 0 0 40px rgba(0,255,65,0.2); }
+}
+.matrix-glow {
+  animation: matrix-pulse 2s infinite ease-in-out;
+}

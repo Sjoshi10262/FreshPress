@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshPress — Dry Cleaning Management</title>
+  <meta name="description" content="Premium dry cleaning store management system to create orders, track status, calculate billing, and view dashboard analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="white" stroke-width="2"/>
+          <path d="M8 10c0-1.1.9-2 2-2h8a2 2 0 012 2v1.5a2 2 0 01-2 2H10a2 2 0 01-2-2V10z" fill="white" opacity="0.8"/>
+          <path d="M10 13.5h8v4a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4z" fill="white"/>
+          <line x1="12" y1="10" x2="12" y2="8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16" y1="10" x2="16" y2="8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">FreshPress</div>
+        <div class="logo-sub">Dry Cleaning Co.</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" id="nav-orders" onclick="navigate('orders', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/>
+          <line x1="9" y1="16" x2="13" y2="16"/>
+        </svg>
+        All Orders
+      </a>
+      <a href="#" class="nav-item" id="nav-new-order" onclick="navigate('new-order', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        New Order
+      </a>
+      <a href="#" class="nav-item" id="nav-billing" onclick="navigate('billing', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <line x1="2" y1="10" x2="22" y2="10"/>
+        </svg>
+        Billing
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="store-status">
+        <span class="status-dot"></span>
+        Store Open
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menu-btn" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="date-badge" id="current-date"></div>
+        <div class="avatar">A</div>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <section class="view active" id="view-dashboard">
+      <div class="dashboard-grid">
+        <!-- Stat Cards -->
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-sub" id="stat-total-sub">All time</div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-amber">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" id="stat-pending">0</div>
+            <div class="stat-sub">Awaiting processing</div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-green">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Ready for Pickup</div>
+            <div class="stat-value" id="stat-ready">0</div>
+            <div class="stat-sub">Completed today</div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-purple">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Revenue</div>
+            <div class="stat-value" id="stat-revenue">₹0</div>
+            <div class="stat-sub">Total collected</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders + Status Breakdown -->
+      <div class="dashboard-bottom">
+        <div class="card recent-orders-card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Orders</h2>
+            <button class="btn-link" onclick="navigate('orders', document.getElementById('nav-orders'))">View all →</button>
+          </div>
+          <div id="recent-orders-list">
+            <div class="empty-state small">
+              <div class="empty-icon">📋</div>
+              <p>No orders yet. <a href="#" onclick="navigate('new-order', document.getElementById('nav-new-order'))">Create one →</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card status-breakdown-card">
+          <div class="card-header">
+            <h2 class="card-title">Order Status</h2>
+          </div>
+          <div class="status-bars" id="status-bars">
+            <div class="status-bar-item">
+              <div class="status-bar-label"><span class="badge badge-received">Received</span><span id="bar-received-count">0</span></div>
+              <div class="bar-track"><div class="bar-fill bar-received" id="bar-received" style="width:0%"></div></div>
+            </div>
+            <div class="status-bar-item">
+              <div class="status-bar-label"><span class="badge badge-processing">Processing</span><span id="bar-processing-count">0</span></div>
+              <div class="bar-track"><div class="bar-fill bar-processing" id="bar-processing" style="width:0%"></div></div>
+            </div>
+            <div class="status-bar-item">
+              <div class="status-bar-label"><span class="badge badge-ready">Ready</span><span id="bar-ready-count">0</span></div>
+              <div class="bar-track"><div class="bar-fill bar-ready" id="bar-ready" style="width:0%"></div></div>
+            </div>
+            <div class="status-bar-item">
+              <div class="status-bar-label"><span class="badge badge-delivered">Delivered</span><span id="bar-delivered-count">0</span></div>
+              <div class="bar-track"><div class="bar-fill bar-delivered" id="bar-delivered" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="revenue-highlight">
+            <div class="rev-label">Outstanding Amount</div>
+            <div class="rev-value" id="outstanding-amount">₹0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ALL ORDERS VIEW ===== -->
+    <section class="view" id="view-orders">
+      <div class="view-toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="order-search" class="search-input" placeholder="Search by name, phone or order ID…" oninput="filterOrders()" />
+        </div>
+        <div class="filter-group">
+          <select id="status-filter" class="select-input" onchange="filterOrders()">
+            <option value="">All Statuses</option>
+            <option value="Received">Received</option>
+            <option value="Processing">Processing</option>
+            <option value="Ready">Ready</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="navigate('new-order', document.getElementById('nav-new-order'))">
+          + New Order
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="orders-table-wrap">
+          <table class="orders-table" id="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Items</th>
+                <th>Drop Date</th>
+                <th>Pickup Date</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+              <tr><td colspan="9" class="empty-row">
+                <div class="empty-state small">
+                  <div class="empty-icon">📦</div>
+                  <p>No orders found.</p>
+                </div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEW ORDER VIEW ===== -->
+    <section class="view" id="view-new-order">
+      <div class="order-form-layout">
+        <!-- Customer Info -->
+        <div class="card form-card">
+          <div class="card-header">
+            <h2 class="card-title">Customer Information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Customer Name *</label>
+              <input type="text" id="cust-name" class="form-input" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" id="cust-phone" class="form-input" placeholder="10-digit mobile number" maxlength="10" />
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="cust-email" class="form-input" placeholder="customer@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Drop-off Date *</label>
+              <input type="date" id="drop-date" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pickup Date *</label>
+              <input type="date" id="pickup-date" class="form-input" />
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Special Instructions</label>
+              <textarea id="special-notes" class="form-textarea" placeholder="Stain removal, delicate fabric, express service…" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Items -->
+        <div class="card form-card">
+          <div class="card-header">
+            <h2 class="card-title">Items to Clean</h2>
+            <button class="btn-secondary" onclick="addItemRow()">+ Add Item</button>
+          </div>
+          <div id="items-list">
+            <!-- Item rows injected by JS -->
+          </div>
+          <div class="order-summary">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="form-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (18%)</span>
+              <span id="form-gst">₹0.00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span id="form-total">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button class="btn-ghost" onclick="resetNewOrderForm()">Clear Form</button>
+          <button class="btn-primary large" id="submit-order-btn" onclick="submitOrder()">
+            Create Order
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BILLING VIEW ===== -->
+    <section class="view" id="view-billing">
+      <div class="billing-layout">
+        <div class="card billing-search-card">
+          <div class="card-header">
+            <h2 class="card-title">Find Order Bill</h2>
+          </div>
+          <div class="billing-search-wrap">
+            <input type="text" id="billing-search" class="form-input" placeholder="Enter Order ID or Customer Name…" oninput="searchBilling()" />
+          </div>
+          <div id="billing-results-list">
+            <div class="empty-state small">
+              <div class="empty-icon">🔍</div>
+              <p>Search for an order to view its bill.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card billing-invoice-card" id="billing-invoice-card">
+          <div class="invoice-placeholder" id="invoice-placeholder">
+            <div class="empty-state">
+              <div class="empty-icon">🧾</div>
+              <p>Select an order to view its invoice.</p>
+            </div>
+          </div>
+          <div class="invoice-content" id="invoice-content" style="display:none">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ORDER DETAIL MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal" id="order-modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">Order Details</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
